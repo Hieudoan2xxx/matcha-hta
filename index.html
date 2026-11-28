@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matsu Matcha | Tinh Hoa Trà Đạo Kyoto Nhật Bản</title>
+  <meta name="description" content="Trang web phân phối trà matcha Uji Kyoto chính gốc Nhật Bản, 100% hữu cơ JAS, cối đá thủ công thượng hạng.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Audio Optional Pill -->
+  <button id="soundToggle" class="sound-toggle-btn" title="Âm thanh tự nhiên (tiếng nước chảy, tiếng gió)">
+    <i class="fa-solid fa-volume-xmark" id="soundIcon"></i>
+    <span>Âm thanh thư giãn</span>
+  </button>
+
+  <!-- Notification Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Announcement Bar -->
+  <aside class="top-announcement" aria-label="Khuyến mãi">
+    <div class="announcement-content">
+      <span class="badge-mini">ƯU ĐÃI THÁNG</span>
+      <span>Miễn phí giao hàng toàn quốc cho đơn từ <strong>399.000₫</strong> • Nhập mã <code class="coupon-chip" onclick="copyCoupon('MATCHA10')">MATCHA10</code> giảm ngay 10%</span>
+    </div>
+  </aside>
+
+  <!-- Navigation Header -->
+  <header class="header" id="navbar">
+    <div class="container header-container">
+      <a href="#" class="logo">
+        <div class="logo-mark">
+          <i class="fa-solid fa-leaf"></i>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">MATSU<span class="brand-accent">.MATCHA</span></span>
+          <span class="brand-sub">宇治 京都 • TRÀ ĐẠO NHẬT BẢN</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#hero" class="nav-link active">Trang Chủ</a>
+        <a href="#products" class="nav-link">Sản Phẩm</a>
+        <a href="#features" class="nav-link">Điểm Khác Biệt</a>
+        <a href="#brew-guide" class="nav-link">Nghệ Thuật Pha Trà</a>
+        <a href="#reviews" class="nav-link">Đánh Giá</a>
+        <a href="#contact" class="nav-link">Liên Hệ</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Search trigger -->
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Tìm kiếm loại matcha..." autocomplete="off">
+        </div>
+
+        <!-- Wishlist button -->
+        <button class="action-btn icon-circle" id="wishlistToggle" title="Yêu thích" aria-label="Yêu thích">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+
+        <!-- Cart button -->
+        <button class="action-btn cart-button-pill" id="cartToggle" aria-label="Giỏ hàng">
+          <div class="cart-icon-wrapper">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="badge-count" id="cartCount">0</span>
+          </div>
+          <span class="cart-text">Giỏ Hàng</span>
+          <span class="cart-total-badge" id="cartHeaderTotal">0₫</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Mở menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-kanji-bg" aria-hidden="true">宇治抹茶</div>
+      <canvas id="particleCanvas" class="hero-particles"></canvas>
+      <div class="container hero-container">
+        <div class="hero-content reveal-on-scroll">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>100% Bột Trà Xanh Uji Kyoto Thu Hoạch Vụ Xuân</span>
+          </div>
+          <h1 class="hero-title">
+            Năng Lượng Tinh Khiết<br>
+            Từ <span class="highlight-text">Trà Đạo Nhật Bản</span>
+          </h1>
+          <p class="hero-description">
+            Được thu hái từ những đồi trà lâu đời tại vùng Uji, che phủ râm 25 ngày trước vụ gặt và nghiền mịn bằng cối đá granite truyền thống. Giàu EGCG chống oxy hóa gấp 137 lần trà xanh thông thường.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#products" class="btn btn-primary btn-glow btn-magnetic">
+              <span>Khám Phá Sản Phẩm</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#brew-guide" class="btn btn-glass btn-magnetic">
+              <i class="fa-solid fa-circle-play"></i>
+              <span>Xem Cách Pha Chuẩn</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="stat-number" data-count="100">100%</span>
+              <span class="stat-label">Hữu cơ chứng nhận JAS</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-card">
+              <span class="stat-number" data-count="137">137x</span>
+              <span class="stat-label">Lượng chất EGCG vượt trội</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-card">
+              <span class="stat-number">4.9★</span>
+              <span class="stat-label">Từ 3.500+ khách hàng</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal-on-scroll">
+          <div class="hero-image-card tilt-card" id="heroCard">
+            <!-- Zen Ensō Circle & Steam -->
+            <div class="zen-enso" aria-hidden="true"></div>
+            <div class="steam-container" aria-hidden="true">
+              <span class="steam-wisp steam-1"></span>
+              <span class="steam-wisp steam-2"></span>
+              <span class="steam-wisp steam-3"></span>
+            </div>
+
+            <div class="glow-orb"></div>
+            <div class="floating-tag tag-top float-anim-1">
+              <i class="fa-solid fa-award"></i>
+              <span>Ceremonial Grade A+</span>
+            </div>
+            <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=1000&q=80" 
+                 alt="Tách trà matcha đạo Nhật Bản truyền thống" 
+                 class="hero-img main-bowl"
+                 loading="eager">
+            
+            <div class="floating-tag tag-bottom float-anim-2">
+              <div class="leaf-icon"><i class="fa-solid fa-seedling"></i></div>
+              <div>
+                <strong>Thu hoạch thủ công</strong>
+                <p>Nghiền cối đá 30g/giờ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Luxury Infinite Silk Marquee -->
+    <div class="luxury-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>✦ 100% JAS ORGANIC CERTIFIED</span>
+        <span>✦ UJI KYOTO FIRST FLUSH VỤ XUÂN</span>
+        <span>✦ XAY CỐI ĐÁ GRANITE 30G/GIỜ</span>
+        <span>✦ CEREMONIAL GRADE HOÀNG GIA</span>
+        <span>✦ EGCG CHỐNG LÃO HÓA GẤP 137 LẦN</span>
+        <span>✦ VỊ UMAMI NGUYÊN BẢN THANH NGỌT</span>
+        <span>✦ 100% JAS ORGANIC CERTIFIED</span>
+        <span>✦ UJI KYOTO FIRST FLUSH VỤ XUÂN</span>
+        <span>✦ XAY CỐI ĐÁ GRANITE 30G/GIỜ</span>
+        <span>✦ CEREMONIAL GRADE HOÀNG GIA</span>
+        <span>✦ EGCG CHỐNG LÃO HÓA GẤP 137 LẦN</span>
+        <span>✦ VỊ UMAMI NGUYÊN BẢN THANH NGỌT</span>
+      </div>
+    </div>
+
+    <!-- Trust Ticker / Feature Badges -->
+    <section class="trust-bar">
+      <div class="container trust-container">
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-plane-shield"></i></div>
+          <div class="trust-info">
+            <h4>Nhập Khẩu Trực Tiếp Uji</h4>
+            <p>Đầy đủ tem kiểm định & CO/CQ Nhật</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <div class="trust-info">
+            <h4>Hỏa Tốc 2 Giờ</h4>
+            <p>Nội thành HN & TP.HCM nhận trong ngày</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="trust-info">
+            <h4>Cam Kết Đổi Trả</h4>
+            <p>Hoàn tiền 100% nếu không tươi thơm</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-headset"></i></div>
+          <div class="trust-info">
+            <h4>Chuyên Gia Trà Đạo</h4>
+            <p>Tư vấn công thức pha chế riêng 24/7</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Showcase Section -->
+    <section class="products-section" id="products">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="sub-heading"><i class="fa-solid fa-leaf"></i> BỘ SƯU TẬP TRÀ & PHỤ KIỆN</span>
+          <h2 class="section-title">Tuyển Chọn Matcha Thượng Hạng</h2>
+          <p class="section-desc">Từ dòng trà nghi lễ cao cấp thưởng thức mộc đến các dòng matcha pha chế latte mượt mà và dụng cụ tre thủ công.</p>
+        </div>
+
+        <!-- Filter & Control Toolbar -->
+        <div class="toolbar-wrapper">
+          <div class="category-filters" id="categoryFilters">
+            <button class="filter-pill active" data-category="all">
+              <i class="fa-solid fa-border-all"></i> Tất Cả
+            </button>
+            <button class="filter-pill" data-category="ceremonial">
+              <i class="fa-solid fa-crown"></i> Matcha Nghi Lễ
+            </button>
+            <button class="filter-pill" data-category="daily">
+              <i class="fa-solid fa-mug-saucer"></i> Matcha Pha Latte
+            </button>
+            <button class="filter-pill" data-category="tools">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Dụng Cụ Trà Đạo
+            </button>
+            <button class="filter-pill" data-category="dessert">
+              <i class="fa-solid fa-cookie-bite"></i> Bánh & Quà Tặng
+            </button>
+          </div>
+
+          <div class="filter-controls">
+            <label for="sortSelect" class="sr-only">Sắp xếp theo</label>
+            <div class="select-wrapper">
+              <i class="fa-solid fa-arrow-down-wide-short select-icon"></i>
+              <select id="sortSelect" class="custom-select">
+                <option value="popular">Phổ biến nhất</option>
+                <option value="price-asc">Giá: Thấp đến Cao</option>
+                <option value="price-desc">Giá: Cao đến Thấp</option>
+                <option value="rating">Đánh giá cao nhất</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Cards Grid -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Populated by JavaScript with high performance DOM rendering -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="noProducts" class="no-products-state hidden">
+          <div class="empty-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <h3>Không tìm thấy sản phẩm phù hợp</h3>
+          <p>Hãy thử tìm kiếm với từ khóa khác hoặc bỏ bộ lọc</p>
+          <button class="btn btn-outline" onclick="resetFilters()">Xem tất cả sản phẩm</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Matsu Matcha (Feature Grid) -->
+    <section class="features-section" id="features">
+      <div class="container">
+        <div class="feature-layout">
+          <div class="feature-side-content">
+            <span class="sub-heading"><i class="fa-solid fa-gem"></i> GIÁ TRỊ CỐT LÕI</span>
+            <h2 class="section-title">Tại Sao Matcha Của Chúng Tôi Khác Biệt?</h2>
+            <p class="feature-lead">
+              Không phải tất cả bột trà xanh đều là matcha. Matsu Matcha tuân thủ nghiêm ngặt chuẩn mực hàng trăm năm của các bậc thầy trà đạo vùng Uji, Kyoto.
+            </p>
+            
+            <div class="feature-checklist">
+              <div class="check-item">
+                <div class="check-bullet"><i class="fa-solid fa-check"></i></div>
+                <div>
+                  <h4>100% Che Râm Tự Nhiên (Shading Process)</h4>
+                  <p>Che phủ chiếu rơm 25 ngày kích thích tế bào sinh diệp lục và hợp chất L-theanine thư giãn tinh thần.</p>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-bullet"><i class="fa-solid fa-check"></i></div>
+                <div>
+                  <h4>Xay Bằng Cối Đá Granite Truyền Thống</h4>
+                  <p>Mỗi cối đá chỉ xay 30-40g matcha mỗi giờ để bột không bị nóng làm biến đổi hương vị và sắc xanh ngọc bích.</p>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-bullet"><i class="fa-solid fa-check"></i></div>
+                <div>
+                  <h4>Không Vị Đắng Gắt, Hậu Vị Umami Ngọt Dịu</h4>
+                  <p>Đặc trưng của búp trà non vụ đầu tiên (First Flush), thơm ngọt ngào hương cốm non nguyên bản.</p>
+                </div>
+              </div>
+            </div>
+
+            <a href="#products" class="btn btn-primary mt-4">Đặt Mua Ngay Hôm Nay</a>
+          </div>
+
+          <div class="feature-cards-grid">
+            <div class="feature-card">
+              <div class="f-icon"><i class="fa-solid fa-brain"></i></div>
+              <h3>Tỉnh Táo Thanh Khiết</h3>
+              <p>Hợp chất L-theanine kết hợp caffeine tự nhiên tạo năng lượng bền vững 4-6 tiếng, không hồi hộp, không bồn chồn.</p>
+            </div>
+            <div class="feature-card highlighted">
+              <div class="f-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+              <h3>Đốt Cháy Calo Tự Nhiên</h3>
+              <p>Hỗ trợ tăng cường trao đổi chất lên đến 35-40% nhờ polyphenol và EGCG chất lượng cao.</p>
+            </div>
+            <div class="feature-card">
+              <div class="f-icon"><i class="fa-solid fa-spa"></i></div>
+              <h3>Trẻ Hóa Làn Da</h3>
+              <p>Chỉ số ORAC chống oxy hóa cao gấp 14 lần quả việt quất và 60 lần cải bó xôi, giúp thanh lọc cơ thể.</p>
+            </div>
+            <div class="feature-card">
+              <div class="f-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+              <h3>Tâm Trí Bình Yên</h3>
+              <p>Phương pháp thiền định của các thiền sư Nhật Bản giúp giảm stress, cải thiện trí nhớ và tập trung sâu.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Brewing Guide & Ratio Calculator -->
+    <section class="brew-section" id="brew-guide">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="sub-heading"><i class="fa-solid fa-wand-magic-sparkles"></i> HƯỚNG DẪN TRÀ ĐẠO</span>
+          <h2 class="section-title">Công Cụ Tính Định Lượng Pha Matcha Chuẩn</h2>
+          <p class="section-desc">Tự tay pha một chén matcha sánh mịn bọt ngọc bích tại nhà như một nghệ nhân trà đạo.</p>
+        </div>
+
+        <div class="brew-calculator-card">
+          <!-- Recipe Mode Tabs -->
+          <div class="brew-modes">
+            <button class="brew-mode-tab active" data-mode="usucha">
+              <i class="fa-solid fa-mug-hot"></i>
+              <span>Usucha (Trà Loãng)</span>
+            </button>
+            <button class="brew-mode-tab" data-mode="koicha">
+              <i class="fa-solid fa-bowl-food"></i>
+              <span>Koicha (Trà Đặc Đậm)</span>
+            </button>
+            <button class="brew-mode-tab" data-mode="latte">
+              <i class="fa-solid fa-glass-water"></i>
+              <span>Matcha Latte Mát Lạnh</span>
+            </button>
+          </div>
+
+          <div class="brew-interactive-grid">
+            <div class="brew-sliders">
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Số tách muốn pha:</span>
+                  <strong id="cupsVal">1 Tách</strong>
+                </div>
+                <input type="range" id="cupsRange" min="1" max="5" value="1" step="1" class="custom-range">
+              </div>
+
+              <div class="brew-results-grid">
+                <div class="brew-res-box">
+                  <span class="res-label">Bột Matcha</span>
+                  <div class="res-val" id="powderVal">2 g</div>
+                  <span class="res-sub">Khoảng 1 muỗng chashaku</span>
+                </div>
+                <div class="brew-res-box">
+                  <span class="res-label">Nhiệt độ nước</span>
+                  <div class="res-val" id="tempVal">80 °C</div>
+                  <span class="res-sub">Không dùng nước sôi 100°</span>
+                </div>
+                <div class="brew-res-box">
+                  <span class="res-label">Lượng Nước / Sữa</span>
+                  <div class="res-val" id="waterVal">70 ml</div>
+                  <span class="res-sub">Nước lọc tinh khiết</span>
+                </div>
+                <div class="brew-res-box">
+                  <span class="res-label">Thời gian đánh bọt</span>
+                  <div class="res-val" id="whiskVal">25 giây</div>
+                  <span class="res-sub">Đánh Chasen hình chữ W</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="brew-steps-flow">
+              <h3 class="steps-title"><i class="fa-solid fa-list-check"></i> Các Bước Thực Hiện:</h3>
+              <ol class="steps-list" id="brewStepsList">
+                <li><span class="step-num">1</span> <strong>Rây bột:</strong> Rây bột matcha qua lưới lọc vào bát Chawan để tránh vón cục.</li>
+                <li><span class="step-num">2</span> <strong>Thêm nước:</strong> Rót 70ml nước ấm 80°C (nước sôi để nguội 3-5 phút).</li>
+                <li><span class="step-num">3</span> <strong>Đánh chasen:</strong> Cầm chổi Chasen lắc cổ tay theo hình chữ "W" thật nhanh và đều trong 20-30 giây cho đến khi nổi bọt kem mịn màng.</li>
+                <li><span class="step-num">4</span> <strong>Thưởng thức:</strong> Nâng bát bằng 2 tay và cảm nhận hương cốm non umami thanh ngọt.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews / Testimonials -->
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="sub-heading"><i class="fa-solid fa-star"></i> KHÁCH HÀNG NÓI GÌ</span>
+          <h2 class="section-title">Hơn 3.500+ Khách Hàng Yêu Thích</h2>
+          <p class="section-desc">Cảm nhận chân thực từ những người sành trà, chủ quán cafe cao cấp và khách hàng thân thiết.</p>
+        </div>
+
+        <div class="reviews-slider-container">
+          <div class="reviews-grid">
+            <div class="review-card">
+              <div class="review-header">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Avatar khách hàng" class="customer-avatar">
+                <div>
+                  <h4 class="customer-name">Mai Anh Nguyễn</h4>
+                  <span class="customer-role">Youtuber Ẩm Thực & Trà Đạo</span>
+                </div>
+              </div>
+              <div class="rating-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="review-body">
+                "Mình đã thử matcha của rất nhiều hãng từ Nhật Bản, nhưng dòng Ceremonial Uji Master của Matsu là ấn tượng nhất. Bột xanh mướt ngọc bích, bọt bông mịn dày và đặc biệt là hậu vị umami ngọt bùi kéo dài không chút chát đắng!"
+              </p>
+              <div class="verified-purchase">
+                <i class="fa-solid fa-circle-check"></i> Đã mua Ceremonial Uji Master 50g
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Avatar khách hàng" class="customer-avatar">
+                <div>
+                  <h4 class="customer-name">Hoàng Minh Quân</h4>
+                  <span class="customer-role">Chủ chuỗi Cafe Specialty</span>
+                </div>
+              </div>
+              <div class="rating-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="review-body">
+                "Quán mình dùng dòng Barista Everyday Blend cho menu Matcha Latte và Cold Foam. Khách khen liên tục vì màu xanh tự nhiên rất bắt mắt, thơm sâu mà giá cost lại cực kỳ tối ưu. Giao hàng nhanh và đóng gói hút chân không chuẩn xịn."
+              </p>
+              <div class="verified-purchase">
+                <i class="fa-solid fa-circle-check"></i> Đã mua Barista Everyday Blend 500g
+              </div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80" alt="Avatar khách hàng" class="customer-avatar">
+                <div>
+                  <h4 class="customer-name">Trần Thùy Linh</h4>
+                  <span class="customer-role">Nhân viên Văn Phòng</span>
+                </div>
+              </div>
+              <div class="rating-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="review-body">
+                "Uống cafe hay bị say và tim đập nhanh, từ ngày chuyển qua 1 ly matcha latte mỗi sáng thì tập trung cả ngày, da dẻ mịn màng hơn hẳn. Bộ chổi chasen đánh bọt siêu dễ, 1 phút là có ly trà chuẩn vị quán!"
+              </p>
+              <div class="verified-purchase">
+                <i class="fa-solid fa-circle-check"></i> Đã mua Set Trọn Vẹn Trà Đạo 4 Món
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="sub-heading"><i class="fa-solid fa-circle-question"></i> HỎI ĐÁP THƯỜNG GẶP</span>
+          <h2 class="section-title">Giải Đáp Thắc Mắc Về Matcha</h2>
+        </div>
+
+        <div class="faq-accordion" id="faqAccordion">
+          <div class="faq-item active">
+            <button class="faq-question">
+              <span>Sự khác nhau giữa Matcha Ceremonial và Matcha Pha Chế là gì?</span>
+              <i class="fa-solid fa-chevron-down faq-arrow"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Matcha Ceremonial (Nghi lễ) được thu hoạch từ những búp trà non nhất vụ xuân (First Flush), lá được tước bỏ hoàn toàn gân cọng, xay cối đá siêu mịn để uống mộc với nước ấm; vị umami đậm, ngọt thanh và không đắng. Còn Matcha Pha Chế (Culinary/Latte) thu hoạch vụ hè/thu, vị trà đậm đà hơn để khi kết hợp cùng sữa tươi béo ngậy vẫn nổi bật hương trà đặc trưng.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Bảo quản bột Matcha đúng cách như thế nào để không bị xỉn màu?</span>
+              <i class="fa-solid fa-chevron-down faq-arrow"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Matcha rất nhạy cảm với ánh sáng, không khí và nhiệt độ. Sau khi mở túi/hộp, bạn nên đóng kín nắp và bảo quản trong ngăn mát tủ lạnh (dưới 10°C). Khi lấy ra dùng, nên để hộp về nhiệt độ phòng khoảng 5 phút trước khi mở để tránh hơi nước ngưng tụ làm ẩm bột.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Một ngày nên uống bao nhiêu ly matcha là tốt nhất?</span>
+              <i class="fa-solid fa-chevron-down faq-arrow"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Liều lượng lý tưởng là 1 đến 2 ly mỗi ngày (tương đương 2g - 4g bột matcha). Lượng caffeine tự nhiên trong 2 ly tương đương 1 ly cà phê nhưng giải phóng từ từ trong máu, giúp bạn duy trì sự tỉnh táo và tập trung mà không gây cồn cào hay mất ngủ nếu uống trước 16h.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Chính sách giao hàng và đổi trả của Matsu Matcha như thế nào?</span>
+              <i class="fa-solid fa-chevron-down faq-arrow"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Chúng tôi hỗ trợ giao hỏa tốc 2 giờ tại Hà Nội & TP.HCM, và 2-3 ngày đối với các tỉnh thành khác. Bạn được kiểm tra hàng trước khi thanh toán. Nếu phát hiện bột trà bị ẩm mốc, bao bì rách vỡ hoặc sai loại sản phẩm, Matsu cam kết 1 đổi 1 hoặc hoàn tiền 100% trong vòng 7 ngày.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter CTA Banner -->
+    <section class="newsletter-banner" id="contact">
+      <div class="container banner-container">
+        <div class="banner-text">
+          <span class="badge-mini gold">QUÀ TẶNG BẠN MỚI</span>
+          <h2>Nhận E-Book Bí Quyết Trà Đạo & Mã Giảm 15%</h2>
+          <p>Đăng ký nhận cẩm nang 20 công thức đồ uống matcha sáng tạo và ưu đãi đặc quyền cho đơn hàng đầu tiên.</p>
+        </div>
+        <form class="banner-form" id="newsletterForm" onsubmit="handleNewsletter(event)">
+          <input type="email" placeholder="Nhập email của bạn..." required class="newsletter-input">
+          <button type="submit" class="btn btn-primary btn-pill">
+            <span>Đăng Ký Ngay</span>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col brand-col">
+        <div class="logo-mark footer-logo">
+          <i class="fa-solid fa-leaf"></i>
+          <span class="brand-name">MATSU<span class="brand-accent">.MATCHA</span></span>
+        </div>
+        <p class="footer-bio">
+          Đưa tinh hoa trà đạo Uji Kyoto nguyên bản về Việt Nam. Từng lá trà xanh ngọc bích là lời chúc bình an và sức sống bền bỉ cho tâm trí bạn.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="Tiktok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" class="social-btn" aria-label="Youtube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="col-title">Về Chúng Tôi</h4>
+        <ul class="footer-links">
+          <li><a href="#hero">Câu chuyện thương hiệu</a></li>
+          <li><a href="#features">Quy trình sản xuất Uji</a></li>
+          <li><a href="#">Chứng nhận hữu cơ JAS</a></li>
+          <li><a href="#">Đối tác quán cafe & F&B</a></li>
+          <li><a href="#">Chính sách bảo mật</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="col-title">Sản Phẩm Chính</h4>
+        <ul class="footer-links">
+          <li><a href="#products">Matcha Ceremonial Thượng Hạng</a></li>
+          <li><a href="#products">Matcha Hàng Ngày Barista</a></li>
+          <li><a href="#products">Bộ Dụng Cụ Chasen Tre Trúc</a></li>
+          <li><a href="#products">Bát Trà Đạo Chawan Gốm Men</a></li>
+          <li><a href="#products">Set Quà Tặng Doanh Nghiệp</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="col-title">Thông Tin Liên Hệ</h4>
+        <ul class="contact-info">
+          <li><i class="fa-solid fa-location-dot"></i> Showroom: 88 Phố Trà Đạo, Hoàn Kiếm, Hà Nội</li>
+          <li><i class="fa-solid fa-phone"></i> Hotline: 1900 886 996 (8:00 - 21:00)</li>
+          <li><i class="fa-solid fa-envelope"></i> Email: hi@matsumatcha.vn</li>
+          <li><i class="fa-solid fa-clock"></i> Mở cửa cả ngày: T2 - CN</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Matsu Matcha Co., Ltd. Tất cả quyền được bảo lưu. Thiết kế phong cách Trà Đạo Tinh Giản Hiện Đại.</p>
+      <div class="payment-badges">
+        <span><i class="fa-solid fa-money-bill-wave"></i> COD</span>
+        <span><i class="fa-solid fa-qrcode"></i> MoMo / VietQR</span>
+        <span><i class="fa-brands fa-cc-visa"></i> Visa / Mastercard</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Giỏ hàng">
+    <div class="cart-header">
+      <div class="cart-header-title">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <h3>Giỏ Hàng Của Bạn (<span id="cartDrawerCount">0</span>)</h3>
+      </div>
+      <button class="icon-btn-close" id="closeCartBtn" aria-label="Đóng giỏ hàng">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Free shipping progress bar -->
+    <div class="shipping-progress-box">
+      <div class="shipping-status-text" id="shippingStatusText">
+        Thêm <strong>399.000₫</strong> để được <strong>FREESHIP</strong>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="shippingProgressBar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Cart items list -->
+    <div class="cart-items-list" id="cartItemsList">
+      <!-- Injected dynamically by JS -->
+    </div>
+
+    <!-- Cart Footer & Checkout Action -->
+    <div class="cart-footer">
+      <div class="coupon-apply-box">
+        <div class="coupon-input-group">
+          <input type="text" id="couponInput" placeholder="Mã giảm giá (ví dụ: MATCHA10)" uppercase>
+          <button class="btn btn-sm btn-outline-dark" id="applyCouponBtn" onclick="applyCoupon()">Áp Dụng</button>
+        </div>
+        <div id="couponMessage" class="coupon-msg hidden"></div>
+      </div>
+
+      <div class="cart-summary-breakdown">
+        <div class="summary-line">
+          <span>Tạm tính</span>
+          <span id="cartSubtotal">0₫</span>
+        </div>
+        <div class="summary-line discount-line hidden" id="discountLine">
+          <span>Giảm giá (<span id="appliedCodeText">MATCHA10</span>)</span>
+          <span id="cartDiscount" class="text-green">-0₫</span>
+        </div>
+        <div class="summary-line">
+          <span>Phí vận chuyển</span>
+          <span id="shippingFeeText">Chưa tính</span>
+        </div>
+        <div class="summary-line total-line">
+          <strong>Tổng thanh toán</strong>
+          <strong class="total-amount-highlight" id="cartGrandTotal">0₫</strong>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block btn-lg btn-glow" id="openCheckoutBtn" onclick="openCheckoutModal()">
+        <span>Tiến Hành Đặt Hàng Ngay</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+
+      <button class="btn-clear-cart" onclick="clearCart()">
+        <i class="fa-regular fa-trash-can"></i> Xóa giỏ hàng
+      </button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="quickViewBackdrop"></div>
+  <div class="modal-window quick-view-modal" id="quickViewModal">
+    <button class="modal-close" onclick="closeQuickView()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="quick-view-content" id="quickViewContent">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </div>
+
+  <!-- Checkout Order Modal -->
+  <div class="modal-backdrop" id="checkoutBackdrop"></div>
+  <div class="modal-window checkout-modal" id="checkoutModal">
+    <button class="modal-close" onclick="closeCheckoutModal()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="checkout-layout">
+      <div class="checkout-form-pane">
+        <div class="checkout-step-title">
+          <span class="step-badge">1</span>
+          <h3>Thông Tin Giao Hàng</h3>
+        </div>
+
+        <form id="orderForm" onsubmit="submitOrder(event)">
+          <div class="form-group">
+            <label for="custName">Họ và tên người nhận <span class="req">*</span></label>
+            <input type="text" id="custName" required placeholder="Ví dụ: Nguyễn Văn An" class="form-input">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custPhone">Số điện thoại <span class="req">*</span></label>
+              <input type="tel" id="custPhone" required placeholder="Ví dụ: 0912 345 678" pattern="[0-9]{10,11}" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="custEmail">Email (nhận hóa đơn)</label>
+              <input type="email" id="custEmail" placeholder="email@gmail.com" class="form-input">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="custAddress">Địa chỉ nhận hàng chi tiết <span class="req">*</span></label>
+            <input type="text" id="custAddress" required placeholder="Số nhà, ngõ/đường, Phường/Xã, Quận/Huyện, Tỉnh/TP" class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label for="custNote">Ghi chú cho shipper (tùy chọn)</label>
+            <textarea id="custNote" rows="2" placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi đến..." class="form-input"></textarea>
+          </div>
+
+          <div class="checkout-step-title mt-4">
+            <span class="step-badge">2</span>
+            <h3>Phương Thức Thanh Toán</h3>
+          </div>
+
+          <div class="payment-options">
+            <label class="payment-card selected">
+              <input type="radio" name="paymentMethod" value="cod" checked>
+              <div class="pay-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+              <div class="pay-text">
+                <strong>Thanh toán khi nhận hàng (COD)</strong>
+                <p>Kiểm tra hàng trước khi gửi tiền cho shipper</p>
+              </div>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="paymentMethod" value="qr">
+              <div class="pay-icon"><i class="fa-solid fa-qrcode"></i></div>
+              <div class="pay-text">
+                <strong>Chuyển khoản VietQR / MoMo (Khuyên dùng)</strong>
+                <p>Quét mã tiện lợi, tự động xác nhận đơn ngay lập tức</p>
+              </div>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg mt-4 btn-glow" id="submitOrderBtn">
+            <i class="fa-solid fa-check"></i>
+            <span>Xác Nhận Đặt Hàng (<span id="modalCheckoutTotal">0₫</span>)</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Checkout Order Summary Pane -->
+      <div class="checkout-summary-pane">
+        <h4 class="summary-heading">Đơn Hàng Của Bạn</h4>
+        <div class="checkout-items-preview" id="checkoutItemsPreview">
+          <!-- Filled by JS -->
+        </div>
+
+        <div class="summary-totals-box">
+          <div class="totals-row">
+            <span>Tạm tính</span>
+            <span id="checkoutSubtotal">0₫</span>
+          </div>
+          <div class="totals-row discount-row hidden" id="checkoutDiscountRow">
+            <span>Khuyến mãi</span>
+            <span id="checkoutDiscountVal" class="text-green">-0₫</span>
+          </div>
+          <div class="totals-row">
+            <span>Phí giao hàng</span>
+            <span id="checkoutShippingVal">0₫</span>
+          </div>
+          <div class="totals-divider"></div>
+          <div class="totals-row total-highlight">
+            <strong>Tổng thanh toán</strong>
+            <strong id="checkoutFinalTotal" class="text-dark-green">0₫</strong>
+          </div>
+        </div>
+
+        <div class="secure-checkout-notice">
+          <i class="fa-solid fa-lock"></i>
+          <span>Bảo mật đơn hàng 100%. Đổi trả miễn phí 7 ngày.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success Confirmation Modal -->
+  <div class="modal-backdrop" id="successBackdrop"></div>
+  <div class="modal-window success-modal" id="successModal">
+    <div class="success-icon-animation">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <h2>Đặt Hàng Thành Công!</h2>
+    <p class="success-sub">Cảm ơn bạn đã lựa chọn Matsu Matcha. Đơn hàng của bạn đang được xưởng chuẩn bị chu đáo.</p>
+
+    <div class="invoice-box" id="invoiceDetails">
+      <!-- Injected with order receipt info -->
+    </div>
+
+    <div class="success-actions">
+      <button class="btn btn-primary" onclick="closeSuccessModal()">
+        <span>Tiếp Tục Mua Sắm</span>
+        <i class="fa-solid fa-bag-shopping"></i>
+      </button>
+      <button class="btn btn-outline" onclick="window.print()">
+        <i class="fa-solid fa-print"></i> In Hóa Đơn
+      </button>
+    </div>
+  </div>
+
+  <!-- Confetti Canvas for Celebration -->
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
